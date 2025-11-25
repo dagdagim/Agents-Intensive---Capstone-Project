@@ -1,0 +1,29 @@
+<div id="thread" class="thread" hx-target="this" hx-swap="outerHTML">
+    {% if thread %}
+        {% for message in thread %}
+            <article class="message {{ message.role }}">
+                <div class="avatar" aria-hidden="true">
+                    {{ '🙋' if message.role == 'user' else '🤖' }}
+                </div>
+                <div class="bubble">
+                    <div class="bubble-meta">
+                        <span class="badge">{{ 'You' if message.role == 'user' else 'Eco Coach' }}</span>
+                        <span class="dot"></span>
+                        <span class="timestamp">Conversation {{ loop.index }}</span>
+                    </div>
+                    <p>{{ message.content | replace('\n', '<br/>') | safe }}</p>
+                </div>
+            </article>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h3>Start with a quick habit snapshot</h3>
+            <p>Share wattage, mileage, shower time, or any recurring routine.</p>
+            <ul>
+                <li>“I drive 12 miles in a gas car each day.”</li>
+                <li>“Showers are 15 minutes with a standard head.”</li>
+                <li>“My gaming PC pulls 500W for 4 hours nightly.”</li>
+            </ul>
+        </div>
+    {% endif %}
+</div>

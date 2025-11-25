@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}EcoSmart Assistant{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+    <aside class="insights-panel">
+        <div class="summary-card">
+            <p class="label">Session length</p>
+            <h2>{{ history_length }}</h2>
+            <p class="muted">Interactions logged</p>
+        </div>
+        <div class="summary-grid">
+            <article class="summary-card energy">
+                <p class="label">Energy coach</p>
+                <h3>Trim standby usage</h3>
+                <p>Share appliance wattage + runtime to uncover kWh leaks.</p>
+            </article>
+            <article class="summary-card water">
+                <p class="label">Water detective</p>
+                <h3>Chase hidden drips</h3>
+                <p>Showers, laundry, irrigation — quantify and rebalance.</p>
+            </article>
+            <article class="summary-card carbon">
+                <p class="label">Carbon scout</p>
+                <h3>Route every mile smarter</h3>
+                <p>Trips, transit swaps, EV planning — get evidence-based nudges.</p>
+            </article>
+        </div>
+        <div class="prompt-card">
+            <p class="label">Need inspiration?</p>
+            <ul>
+                <li>“My gaming rig is 450W for 3h nightly — what’s the hit?”</li>
+                <li>“Family showers are 12 minutes with a 2.5 gpm head.”</li>
+                <li>“Commute: 18 miles solo in a 28 mpg sedan, alternatives?”</li>
+            </ul>
+        </div>
+    </aside>
+
+    <section class="conversation-panel">
+        <div class="panel-head">
+            <div>
+                <p class="label">Live thread</p>
+                <h2>Coaching dialogue</h2>
+            </div>
+            <span class="hint">Powered by HTMX partial swaps</span>
+        </div>
+        {% include "partials/thread.html" %}
+        <form class="composer" id="composer-form" action="/chat" method="post" hx-post="/chat" hx-target="#thread" hx-swap="outerHTML" hx-indicator=".composer button">
+            <label for="message" class="visually-hidden">Describe a habit</label>
+            <textarea id="message" name="message" rows="4" placeholder="Describe a habit: e.g., 'My TV is 120W for 5h daily'" required></textarea>
+            <div class="composer-actions">
+                <span>Enter to send • Shift+Enter for newline • 🎙️ Voice friendly</span>
+                <div class="composer-buttons">
+                    <button type="button" class="voice-btn" data-voice-record aria-pressed="false" title="Dictate with your voice">
+                        <span class="voice-icon">🎙️</span>
+                        <span class="voice-label">Record</span>
+                    </button>
+                    <button type="button" class="voice-btn ghost" data-voice-play title="Hear the latest assistant reply">
+                        <span class="voice-icon">🔊</span>
+                        <span class="voice-label">Play</span>
+                    </button>
+                    <button type="submit">Send insight</button>
+                </div>
+            </div>
+        </form>
+    </section>
+</section>
+{% endblock %}
